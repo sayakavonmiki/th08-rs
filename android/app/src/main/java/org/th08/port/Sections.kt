@@ -23,7 +23,7 @@ val SECTIONS = listOf(
     Section(SEC_ADVANCED, R.string.section_advanced,
         listOf("input_display", "input_display_opacity", "screenshot_size", "screen_margin", "pause_unfocused")),
     Section(SEC_DEV, R.string.developer,
-        listOf("seed", "stage", "stage_frame", "player", "rank", "power", "continues", "ending", "invuln", "unlock",
+        listOf("seed", "stage", "stage_frame", "player", "rank", "power", "continues", "ending", "invuln", "infinite_bombs", "unlock",
             "enemy_dmg", "bomb", "screen_fx", "clrd", "replay", "replay_rate", "replay_speed", "replay_save", "input",
             "slint_ui", "turbo", "present_hz", "se_log", "result_shots", "test_frames", "session_rng", "session_dump",
             "session_pb", "bdump", "idump", "edump", "sht_dump")),

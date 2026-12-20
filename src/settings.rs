@@ -383,6 +383,7 @@ pub struct Settings {
     pub replay_save: Option<u32>,
     pub input: Option<String>,
     pub invuln: bool,
+    pub infinite_bombs: bool,
     pub unlock: bool,
     pub enemy_dmg: i32,
     pub bomb: Option<usize>,
@@ -475,6 +476,7 @@ impl Settings {
             replay_save: None,
             input: None,
             invuln: false,
+            infinite_bombs: false,
             unlock: false,
             enemy_dmg: 0,
             bomb: None,
@@ -1980,6 +1982,26 @@ pub const ENTRIES: &[Entry] = &[
         },
     },
     Entry {
+        key: "infinite_bombs",
+        env: "TH08_INFINITE_BOMBS",
+        kind: Kind::Bool,
+        default: "off",
+        group: Group::Cheats,
+        label: "Infinite bombs",
+        summary: "Bombs are never used up",
+        unit: "",
+        words: &[],
+        audience: Audience::Dev,
+        platforms: Platforms::ALL,
+        persist: false,
+        live: false,
+        help: "a bomb or last spell costs no bombs",
+        set: |s, v| {
+            s.infinite_bombs = parse_bool(v)?;
+            Ok(())
+        },
+    },
+    Entry {
         key: "unlock",
         env: "TH08_UNLOCK",
         kind: Kind::Bool,
@@ -2649,6 +2671,7 @@ impl Settings {
             replay_save: self.replay_save,
             input: self.input.clone(),
             invuln: self.invuln,
+            infinite_bombs: self.infinite_bombs,
             unlock: self.unlock,
             enemy_dmg: self.enemy_dmg,
             bomb: self.bomb,
@@ -2768,6 +2791,7 @@ impl Settings {
     pub fn active_cheats(&self) -> Vec<&'static str> {
         [
             ("invuln", self.invuln),
+            ("infinite_bombs", self.infinite_bombs),
             ("unlock", self.unlock),
             ("enemy_dmg", self.enemy_dmg != 0),
             ("bomb", self.bomb.is_some()),
@@ -3368,6 +3392,7 @@ mod tests {
             .collect();
         let on = [
             ("invuln", "1"),
+            ("infinite_bombs", "on"),
             ("unlock", "on"),
             ("enemy_dmg", "5"),
             ("bomb", "4"),

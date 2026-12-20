@@ -26,6 +26,8 @@ pub struct CoreConfig {
     // `TH08_INPUT`: scripted input file.
     pub input: Option<String>,
     pub invuln: bool,
+    // `TH08_INFINITE_BOMBS`: a bomb or last spell costs no bombs.
+    pub infinite_bombs: bool,
     pub unlock: bool,
     pub enemy_dmg: i32,
     // `TH08_BOMB`: forced bomb index (4 = dissolve spell).

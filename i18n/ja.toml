@@ -883,6 +883,11 @@ label = "無敵"
 summary = "自機がやられない"
 help = "自機がやられなくなる"
 
+[entry.infinite_bombs]
+label = "ボム無限"
+summary = "ボムが減らない"
+help = "ボムやラストスペルを使ってもボムが減らなくなる"
+
 [entry.unlock]
 label = "すべて解放"
 summary = "メニューの項目をすべて解放"

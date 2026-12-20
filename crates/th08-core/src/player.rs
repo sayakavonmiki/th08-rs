@@ -470,6 +470,8 @@ pub struct Player {
     // `CoreConfig` by GameManager_Register.
     pub debug_move: bool,
     pub debug_invuln: bool,
+    // TH08_INFINITE_BOMBS: the bomb cost is refunded at bomb start.
+    pub debug_infinite_bombs: bool,
     pub debug_bomb: Option<usize>,
     // Port-only draw-phase scratch: global tint (05 §12.1) the flying bullets of draw 9 were drawn under, when the
     // bomb draw later in the same node turned it off (14 §1.3, §5); None = the emit-time tint is the right one.
@@ -539,6 +541,7 @@ impl Default for Player {
             bombs_started: 0,
             debug_move: false,
             debug_invuln: false,
+            debug_infinite_bombs: false,
             debug_bomb: None,
             bullet_tint: None,
         }

@@ -733,6 +733,7 @@ impl Player {
             anm.tint_off();
             let rng = &mut *sys.rng;
             index = self.focus.min(1) as usize;
+            let bombs_before = self.stats.bombs;
             if self.last_spell != 0 {
                 index = 1 - index + 2;
                 let b = self.stats.bombs;
@@ -754,6 +755,11 @@ impl Player {
             // GameMgr_AddBombCount 0x44E2E0(1): stats +0x84 and a checksum.
             self.stats.bombs_used += 1;
             Stats::checksum(rng);
+            // Port-only cheat (`infinite_bombs`): the cost above still runs, so the RNG and checksum draws are
+            // unchanged, then the bombs are put back.
+            if self.debug_infinite_bombs {
+                self.stats.bombs = bombs_before;
+            }
         }
         // Port-only debug override (TH08_BOMB=<0–4>, 4 = dissolve spell).
         if let Some(i) = self.debug_bomb {

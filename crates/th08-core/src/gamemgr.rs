@@ -700,6 +700,7 @@ impl GameManager {
         {
             let p = ctx.w.player.insert(Box::default());
             p.debug_invuln = ctx.core.invuln || ctx.w.game.noclip;
+            p.debug_infinite_bombs = ctx.core.infinite_bombs;
             p.debug_bomb = ctx.core.bomb;
         }
         // GameManager_Register zeroes the gameplay frame counter 0x164D2C8.
